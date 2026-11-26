@@ -107,7 +107,8 @@ async function api(accion, datos = {}) {
   try {
     const r = await fetch(FLOW_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=UTF-8'}, body:JSON.stringify({accion, ...datos}), signal:ctrl.signal});
     let j = {}; try { j = await r.json(); } catch (e) {}
-    if (!r.ok && !j.error) j.error = 'error ' + r.status;
+    if (j.error && typeof j.error === 'object') j.error = j.error.message || j.error.code || 'error';
+    if (!r.ok) j.error = 'error ' + r.status + (j.error ? ': ' + j.error : '');
     if (!r.ok || j.ok === false) { const err = new Error(j.error || 'Error ' + r.status); err.status = r.status; throw err; }
     return j;
   } finally { clearTimeout(t); }
@@ -282,7 +283,7 @@ ${REAL ? `<p class="note" style="margin-top:22px"><span class="sync" data-sync>$
 function loadGL() {
   ses.glLoading = true; ses.glErr = '';
   api('grupos_lista').then(j => { ses.gl = (j.grupos || []).filter(x => (x.Id ?? x.id)).map(x => ({id:String(x.Id ?? x.id), nombre:x.Nombre ?? x.nombre, jef:x.Jefatura ?? x.jefatura})); })
-    .catch(e => { ses.glErr = 'No se pudo cargar la lista de grupos (' + (e.status ? 'error ' + e.status : 'sin respuesta del flujo') + '). Revisa tu conexión.'; })
+    .catch(e => { ses.glErr = 'No se pudo cargar la lista de grupos (' + (e.status ? e.message : 'sin respuesta del flujo') + '). Revisa tu conexión.'; })
     .finally(() => { ses.glLoading = false; if ((location.hash.slice(1) || 'inicio') === 'maestro') render(); });
 }
 V.maestro = () => {
@@ -445,7 +446,7 @@ const A = {
         const pend = new Set(S.cola.flatMap(it => (it.datos.aspirantes || []).map(a => a.Id)));
         S.asp = S.asp.filter(a => a.g !== g.id || pend.has(a.id)).concat((j.aspirantes || []).filter(r => r.Id).map(fromRowAsp).filter(a => !pend.has(a.id)));
         save();
-      } catch (err) { busy(t); return e.textContent = err.status === 401 ? 'El PIN no coincide con ese grupo.' : err.status === 409 ? err.message : 'No se pudo conectar (' + (err.status ? 'error ' + err.status : 'sin respuesta del flujo') + '). Revisa tu internet e intenta de nuevo.'; }
+      } catch (err) { busy(t); return e.textContent = err.status === 401 ? 'El PIN no coincide con ese grupo.' : err.status === 409 ? err.message : 'No se pudo conectar (' + (err.status ? err.message : 'sin respuesta del flujo') + '). Revisa tu internet e intenta de nuevo.'; }
     } else { const g = grp(id); if (!g || g.pin !== p) return e.textContent = 'El PIN no coincide con ese grupo.'; }
     Object.assign(ses, {g:id, pin:p, filtro:'pend', modo:'asp', crit:null, addF:{}}); go('aspirantes'); },
   salir() { ses.g = null; go('inicio'); },
@@ -483,7 +484,7 @@ const A = {
     if (REAL) {
       busy(t, 'Entrando…');
       try { const j = await api('admin_login', {jefatura:k, clave:c}); S.grupos = S.grupos.filter(g => g.jef !== k).concat((j.grupos || []).filter(r => r.Id).map(fromRowGrupo)); save(); }
-      catch (err) { busy(t); return e.textContent = err.status === 401 ? 'La clave no es correcta.' : 'No se pudo conectar (' + (err.status ? 'error ' + err.status : 'sin respuesta del flujo') + '). Intenta de nuevo.'; }
+      catch (err) { busy(t); return e.textContent = err.status === 401 ? 'La clave no es correcta.' : 'No se pudo conectar (' + (err.status ? err.message : 'sin respuesta del flujo') + '). Intenta de nuevo.'; }
     } else if (CLAVES_PRUEBA[k] !== c) return e.textContent = 'La clave no es correcta.';
     Object.assign(ses, {jef:k, clave:c, adminG:null, dirty:false}); render(); },
   async arecarga(t) { busy(t, 'Actualizando…'); try { const j = await api('admin_login', {jefatura:ses.jef, clave:ses.clave}); S.grupos = S.grupos.filter(g => g.jef !== ses.jef).concat((j.grupos || []).filter(r => r.Id).map(fromRowGrupo)); save(); toast('Grupos actualizados'); } catch (e) { toast('No se pudo actualizar'); } render(); },
