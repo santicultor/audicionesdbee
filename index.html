@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audiciones La Sabana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sereno, institucional, preciso; nada sobra
+   IDEA: la planilla del jurado de una audición, una tarjeta por criterio
+   PICTURE: la app misma; tarjetas grandes y tocables, puntaje vivo
+   COLOUR and TYPE: azul Sabana #00205B y #00387b sobre blanco; Plus Jakarta Sans
+   LAYOUT: columna móvil de 560px; el admin se abre a 900px */
+:root{color-scheme:light dark;--navy:#00205B;--blue:#00387b;
+--bg:light-dark(#f5f7fa,#0a1120);--card:light-dark(#ffffff,#111a2c);--ink:light-dark(#0d1b33,#e7ecf4);
+--mute:light-dark(#5a6579,#97a3b8);--line:light-dark(#e2e7ef,#223050);--soft:light-dark(#eef2f7,#18233a);
+--acc:light-dark(#00387b,#9dbcff);--accbg:light-dark(#e7eef9,#162a52);
+--okc:light-dark(#1b6b3d,#86d8a8);--okb:light-dark(#e5f4eb,#123222);--wac:light-dark(#8a5300,#f2c46d);--wab:light-dark(#fdf1dc,#3a2a0e);
+--noc:light-dark(#a3222a,#f39a9a);--nob:light-dark(#fbe9ea,#3a1517)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--navy);color:#fff;padding:14px max(4vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}.brand b{display:block;font-weight:600;font-size:16px;line-height:1.2}
+.brand small{display:block;color:#c3cfe6;font-size:13px}
+.mk{width:34px;height:34px;border-radius:10px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:700;flex:none}
+.top .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.wrap{max-width:560px;margin:0 auto;padding:22px 16px 60px}.wrap.wide{max-width:900px}.wrap.dk{padding-bottom:170px}
+h1{font-size:clamp(26px,5vw,34px);line-height:1.08;margin:6px 0 6px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:18px;margin:26px 0 10px;font-weight:600}h3{font-size:16px;margin:0;font-weight:600}
+.sub{color:var(--mute);margin:0 0 18px}.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+.back{display:inline-block;color:var(--acc);text-decoration:none;font-size:14px;font-weight:600;margin-bottom:6px;background:none;border:0;padding:6px 0;cursor:pointer;font-family:inherit}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none;white-space:nowrap}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}.btn.ghost{background:transparent;border-color:transparent;color:var(--acc)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}.btn.full{width:100%}
+:is(.btn,.chip,.lv,.nb,.seg button,input,select,textarea,.opt,.it):focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+textarea{min-height:84px;resize:vertical}input[type=range]{accent-color:var(--blue);padding:0;min-height:32px;border:0;background:none}
+input[type=checkbox]{width:20px;min-height:20px;height:20px;accent-color:var(--navy);flex:none;margin:2px 0 0}
+label.f{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px;font-weight:500}
+.err{color:var(--noc);font-size:13px;margin-top:8px}.err:empty{display:none}
+.row{display:flex;gap:10px;align-items:center}.wrapr{flex-wrap:wrap}.sp{flex:1}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{flex:1;min-height:38px;border:0;border-radius:9px;background:transparent;color:var(--mute);font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:0 10px}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,20,60,.12)}
+.it{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;color:inherit;font:inherit}
+.it:last-child{border-bottom:0}.it .nm{font-weight:600;line-height:1.25}
+.av{width:40px;height:40px;border-radius:50%;background:var(--accbg);color:var(--acc);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.av.lg{width:52px;height:52px;font-size:17px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.ok{background:var(--okb);color:var(--okc)}.wa{background:var(--wab);color:var(--wac)}.no{background:var(--nob);color:var(--noc)}.ac{background:var(--accbg);color:var(--acc)}
+.lv{display:flex;gap:10px;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;margin-top:8px;cursor:pointer;align-items:center}
+.lv b{width:22px;flex:none;color:var(--acc)}.lv.on{background:var(--navy);border-color:var(--navy);color:#fff}.lv.on b{color:#fff}
+.sn{justify-content:center;margin-top:0}
+.nb{width:44px;height:44px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.nb.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.bar{height:6px;background:var(--soft);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);transition:width .25s}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:34px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:5}
+.dock .in{max-width:560px;margin:0 auto}
+.big{font-size:32px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,10px);background:#0d1b33;color:#fff;padding:10px 14px;border-radius:12px;font-size:14px;opacity:0;transition:.2s;pointer-events:none;z-index:9;display:flex;gap:12px;align-items:center;max-width:92vw}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}.toast button{background:none;border:0;color:#9dbcff;font:inherit;font-weight:700;cursor:pointer}
+.opt{display:flex;gap:14px;align-items:center;padding:18px;text-decoration:none;color:inherit;cursor:pointer}
+.ic{width:46px;height:46px;border-radius:14px;background:var(--accbg);color:var(--acc);display:grid;place-items:center;flex:none}
+.ic svg{width:22px;height:22px}
+.sync{font-size:12px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:#2e9d5b;flex:none}.dot.p{background:#d99a1e}
+.crow{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}.crow:last-child{border:0}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:14px 0}
+.metric{background:var(--soft);border-radius:12px;padding:12px}.metric b{display:block;font-size:24px;line-height:1.1}.metric span{font-size:12px;color:var(--mute)}
+.rk{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.rk:last-child{border:0}
+.pos{font-weight:700;color:var(--mute);font-size:14px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+.banner{background:var(--accbg);color:var(--acc);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.banner.w{background:var(--wab);color:var(--wac)}
+.qr{display:grid;place-items:center;padding:12px;background:#fff;border-radius:12px;width:max-content;margin:8px auto}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mute);font-weight:600}td.n{text-align:right}
+.ccard{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;background:var(--card)}
+.tag{font-size:11px;font-weight:600;color:var(--mute)}
+@media(max-width:600px){.top{padding:12px 14px}.hide-s{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+/* ===== Conexión con Power Automate =====
+   Pega entre las comillas la URL del flujo (disparador "Cuando se recibe una solicitud HTTP").
+   Vacía = modo prototipo con datos de ejemplo. Con URL = modo real, todo se lee y se guarda en el Excel. */
+const FLOW_URL = 'https://defaultaca5163100fe490d91ab163ef87260.ee.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/02/workflows/dc7409a075a34eb4b9ed6766a63976e7/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=9Dg_zXkQBKP07lM5iaI91JjZL9RD9g6kvcJsQ_3iaQI';
+const REAL = !!FLOW_URL;
+const KEY = REAL ? 'audiciones-v1' : 'audiciones-proto-v3';
+const JEFATURAS = {cultura:'Desarrollo Cultural', deportes:'Deportes'};
+const CLAVES_PRUEBA = {cultura:'cultura2027', deportes:'deportes2027'};
+
+/* Llamada única al flujo: {accion, ...datos} → JSON {ok, ...} */
+async function api(accion, datos = {}) {
+  const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 90000);
+  try {
+    const r = await fetch(FLOW_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({accion, ...datos}), signal:ctrl.signal});
+    let j = {}; try { j = await r.json(); } catch (e) {}
+    if (!r.ok || j.ok === false) { const err = new Error(j.error || 'Error ' + r.status); err.status = r.status; throw err; }
+    return j;
+  } finally { clearTimeout(t); }
+}
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2, 9);
+const ini = n => n.split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+const now = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+const today = () => now().slice(0, 10);
+const parse = (s, def) => { if (s && typeof s === 'object') return s; try { const v = JSON.parse(s); return v ?? def; } catch (e) { return def; } };
+const busy = (b, txt) => { if (!b) return; if (txt) { b.dataset.t = b.textContent; b.textContent = txt; b.disabled = true; } else { b.textContent = b.dataset.t || b.textContent; b.disabled = false; } };
+const ICO = {
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>',
+  pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>'
+};
+const TIPOS = {niv:'Niveles 1–4', sld:'Slider', num:'Número', sn:'Sí / No', obs:'Observación'};
+const DEC = {adm:['Admitido','ok'], esp:['Lista de espera','wa'], sem:['Semillero','ac'], no:['No admitido','no']};
+
+/* ===== Datos de ejemplo ===== */
+function seed() {
+  const niv = (id, nombre, peso, niveles, o = {}) => ({id, nombre, cat:o.cat || 'Técnico', tipo:'niv', peso, elim:!!o.elim, niveles});
+  const obs = id => ({id, nombre:'Observaciones', cat:'Actitudinal', tipo:'obs', peso:0, elim:false});
+  const disp = (id, peso) => niv(id, 'Disposición y trabajo en equipo', peso, ['Poco interés','Participa si se le pide','Participa con gusto','Propone y suma al grupo'], {cat:'Actitudinal'});
+  const grupos = [
+    {id:'coro', jef:'cultura', nombre:'Coro', maestro:'Magda Lorena Beltrán', pin:'1234', estado:'abierta', umbral:60,
+     roles:[{n:'Soprano',c:3},{n:'Contralto',c:2},{n:'Tenor',c:2},{n:'Bajo',c:2}],
+     criterios:[niv('c1','Afinación',30,['No sostiene la nota','Se desafina con frecuencia','Afina con errores menores','Afina con seguridad a varias voces'],{elim:true}),
+       niv('c2','Ritmo y pulso',20,['Pierde el pulso','Pulso irregular','Estable con errores menores','Preciso incluso en cambios']),
+       {id:'c3',nombre:'Timbre y proyección',cat:'Técnico',tipo:'sld',peso:20,elim:false,min:0,max:10,paso:1},
+       {id:'c4',nombre:'Lee partitura',cat:'Técnico',tipo:'sn',peso:10,elim:false},
+       disp('c5',20), obs('c6')]},
+    {id:'genesis', jef:'cultura', nombre:'Danza Urbana (Génesis)', maestro:'Alejandro Gómez', pin:'2345', estado:'abierta', umbral:60,
+     roles:[{n:'General',c:6}],
+     criterios:[niv('d1','Musicalidad',25,['No sigue la música','Sigue el tempo con dificultad','Baila a tempo','Interpreta acentos y matices']),
+       niv('d2','Memoria coreográfica',25,['No retiene la secuencia','Retiene fragmentos','Retiene con errores menores','Retiene completa y limpia'],{elim:true}),
+       niv('d3','Técnica y control corporal',20,['Sin control','Control básico','Buen control','Control fino y estable']),
+       {id:'d4',nombre:'Proyección escénica',cat:'Técnico',tipo:'sld',peso:15,elim:false,min:0,max:10,paso:1},
+       disp('d5',15), obs('d6')]},
+    {id:'teatro', jef:'cultura', nombre:'Teatro', maestro:'Simón Martínez', pin:'4567', estado:'borrador', umbral:60,
+     roles:[{n:'General',c:8}],
+     criterios:[niv('t1','Expresión corporal',40,['Rígido','Expresión limitada','Expresivo','Expresivo y consciente del espacio']),
+       niv('t2','Voz y dicción',30,['Inaudible','Se entiende con esfuerzo','Clara','Clara, con matices y proyección'])]},
+    {id:'futsal', jef:'deportes', nombre:'Selección de fútbol sala', maestro:'Entrenador de ejemplo', pin:'3456', estado:'abierta', umbral:60,
+     roles:[{n:'Arquero',c:1},{n:'Defensa',c:3},{n:'Ala',c:3},{n:'Pívot',c:2}],
+     criterios:[{id:'f1',nombre:'Velocidad 20 m',cat:'Técnico',tipo:'num',peso:20,elim:false,unidad:'s',mejor:2.9,peor:4.2},
+       {id:'f2',nombre:'Resistencia (test de ida y vuelta)',cat:'Técnico',tipo:'num',peso:20,elim:false,unidad:'nivel',mejor:12,peor:4},
+       niv('f3','Control y pase',25,['Pierde el balón con frecuencia','Control irregular','Control y pase seguros','Control orientado y pase preciso']),
+       niv('f4','Lectura de juego',20,['No entiende la jugada','Reacciona tarde','Anticipa a veces','Anticipa y organiza']),
+       niv('f5','Actitud competitiva',15,['Se desconecta','Irregular','Comprometido','Lidera con el ejemplo'],{cat:'Actitudinal'}), obs('f6')]}
+  ];
+  let k = 0;
+  const mk = (g, [nombre, rol, notas]) => { k++; return {id:uid(), g, nombre, rol, codigo:'0000' + (281000 + k * 1373), notas:notas || {}, obs:'', dec:null}; };
+  const asp = [
+    ...[['Laura Gómez','Soprano',{c1:4,c2:3,c3:8,c4:1,c5:4}],['Mateo Rincón','Tenor',{c1:3,c2:3,c3:6,c4:0,c5:3}],['Valentina Ruiz','Contralto',{c1:3,c2:2,c3:5,c4:1,c5:3}],
+        ['Samuel Ortiz','Bajo',{c1:1,c2:2,c3:4,c4:0,c5:2}],['Isabela Castro',''],['Juan José Pardo',''],['Sofía Moreno',''],['Tomás Herrera','']].map(x => mk('coro', x)),
+    ...[['Mariana López','General',{d1:4,d2:4,d3:3,d4:8,d5:4}],['Daniel Vargas','General',{d1:3,d2:2,d3:3,d4:6,d5:3}],['Camila Rojas','General'],['Nicolás Peña','General'],
+        ['Gabriela Díaz','General'],['Andrés Suárez','General'],['Paula Quintero','General']].map(x => mk('genesis', x)),
+    ...[['Martín Acosta','Arquero',{f1:3.6,f2:8,f3:3,f4:4,f5:4}],['Emilio Duarte','Ala',{f1:3.0,f2:11,f3:4,f4:3,f5:3}],['Felipe Cárdenas','Pívot',{f1:3.3,f2:9,f3:3,f4:3,f5:4}],
+        ['Esteban Rivas','Defensa'],['Miguel Ángel Torres','Ala'],['David Franco','Defensa'],['Kevin Ochoa','Arquero']].map(x => mk('futsal', x))
+  ];
+  return {grupos, asp, cola:[], excel:[]};
+}
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+if (!S || !S.grupos) S = REAL ? {grupos:[], asp:[], cola:[], excel:[]} : seed();
+S.cola = (S.cola || []).filter(it => it && it.accion);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+let ses = {modo:'asp', filtro:'pend', q:'', addF:{}};
+try { Object.assign(ses, JSON.parse(sessionStorage.getItem(KEY + '-ses')) || {}); } catch (e) {}
+const keepSes = () => { try { sessionStorage.setItem(KEY + '-ses', JSON.stringify({g:ses.g, pin:ses.pin, jef:ses.jef, clave:ses.clave, cur:ses.cur, adminG:ses.adminG})); } catch (e) {} };
+
+/* ===== Lógica de puntaje ===== */
+const grp = (id = ses.g) => S.grupos.find(x => x.id === id);
+const aspOf = g => S.asp.filter(a => a.g === g.id);
+const aspById = id => S.asp.find(a => a.id === id);
+const crit = (g, id) => g.criterios.find(c => c.id === id);
+const scored = g => g.criterios.filter(c => c.tipo !== 'obs');
+const sumP = g => scored(g).reduce((s, c) => s + (+c.peso || 0), 0);
+const norm = (c, v) => {
+  if (v === undefined || v === null || v === '') return null;
+  if (c.tipo === 'niv') return (v - 1) / 3;
+  if (c.tipo === 'sld') return c.max > c.min ? Math.max(0, Math.min(1, (v - c.min) / (c.max - c.min))) : 0;
+  if (c.tipo === 'num') return c.mejor !== c.peor ? Math.max(0, Math.min(1, (v - c.peor) / (c.mejor - c.peor))) : 0;
+  if (c.tipo === 'sn') return v ? 1 : 0;
+  return null;
+};
+const total = (g, a) => Math.round(scored(g).reduce((s, c) => { const n = norm(c, a.notas[c.id]); return s + (n === null ? 0 : n * c.peso); }, 0));
+const needRol = (g, a) => g.roles.length > 1 && !a.rol;
+const faltan = (g, a) => scored(g).filter(c => norm(c, a.notas[c.id]) === null).length + (needRol(g, a) ? 1 : 0);
+const done = (g, a) => faltan(g, a) === 0;
+const elimC = (g, a) => scored(g).filter(c => c.elim && norm(c, a.notas[c.id]) === 0);
+const locked = g => g.estado !== 'abierta';
+const fmtVal = (c, v) => v === undefined ? '' : c.tipo === 'niv' ? 'Nivel ' + v : c.tipo === 'sn' ? (v ? 'Sí' : 'No') : c.tipo === 'num' ? v + ' ' + (c.unidad || '') : String(v);
+function ranking(g) {
+  return g.roles.map(r => {
+    let cup = +r.c || 0;
+    const list = aspOf(g).filter(a => done(g, a) && (a.rol || g.roles[0].n) === r.n)
+      .map(a => ({a, t:total(g, a), e:elimC(g, a).length > 0})).sort((x, y) => y.t - x.t);
+    for (const x of list) x.sug = (x.e || x.t < g.umbral - 15) ? 'no' : x.t < g.umbral ? 'sem' : cup > 0 ? (cup--, 'adm') : 'esp';
+    return {r, list};
+  });
+}
+
+/* ===== Conversión entre la app y las tablas de Excel ===== */
+const decKey = l => Object.keys(DEC).find(k => DEC[k][0] === l) || null;
+const fromRowGrupo = r => ({id:String(r.Id), jef:r.Jefatura, nombre:r.Nombre || '', maestro:r.Maestro || '', pin:r.PIN ? String(r.PIN) : '', estado:r.Estado || 'borrador', umbral:+r.Umbral || 60, roles:parse(r.Roles, [{n:'General', c:10}]), criterios:parse(r.Criterios, [])});
+const toRowGrupo = g => ({Id:g.id, Jefatura:g.jef, Nombre:g.nombre, Maestro:g.maestro, PIN:g.pin, Estado:g.estado, Umbral:g.umbral, Roles:JSON.stringify(g.roles), Criterios:JSON.stringify(g.criterios), Actualizado:now()});
+const fromRowAsp = r => ({id:String(r.Id), g:String(r.GrupoId), nombre:r.Nombre || '', codigo:String(r.Codigo || ''), rol:r.Rol || '', notas:parse(r.Notas, {}), obs:r.Observaciones || '', dec:decKey(r.Decision), reg:r.Registrado || ''});
+const toRowAsp = (g, a) => ({Id:a.id, GrupoId:g.id, Grupo:g.nombre, Nombre:a.nombre, Codigo:a.codigo, Rol:a.rol, Notas:JSON.stringify(a.notas), Observaciones:a.obs, Total:done(g, a) ? total(g, a) : '', Decision:a.dec ? DEC[a.dec][0] : '', Registrado:a.reg || now(), Actualizado:now()});
+function rowsFor(g, a) {
+  const t = total(g, a), base = {Fecha:today(), Jefatura:JEFATURAS[g.jef] || g.jef, Grupo:g.nombre, Maestro:g.maestro, Aspirante:a.nombre, Codigo:a.codigo, Rol:a.rol};
+  const rows = scored(g).map(c => { const n = norm(c, a.notas[c.id]); return {Key:a.id + '|' + c.id, ...base, Criterio:c.nombre, Valor:fmtVal(c, a.notas[c.id]), Puntaje:n === null ? '' : Math.round(n * 100), Peso:c.peso, Total:t}; });
+  if (a.obs) rows.push({Key:a.id + '|obs', ...base, Criterio:'Observaciones', Valor:a.obs, Puntaje:'', Peso:'', Total:t});
+  return rows;
+}
+
+/* ===== Cola de envíos: guarda en el celular y manda al flujo en orden ===== */
+function enqueue(accion, datos) { S.cola.push({accion, datos}); save(); paintSync(); setTimeout(flush, 300); }
+let flushing = false, flushErr = '';
+async function flush() {
+  if (flushing || !S.cola.length || !navigator.onLine) return;
+  flushing = true; flushErr = '';
+  try {
+    while (S.cola.length) {
+      const it = S.cola[0];
+      if (REAL) await api(it.accion, it.datos);
+      else { await new Promise(r => setTimeout(r, 500)); for (const r of it.datos.filas || []) { const i = S.excel.findIndex(x => x.Key === r.Key); if (i > -1) S.excel[i] = r; else S.excel.push(r); } }
+      S.cola.shift(); save(); paintSync();
+    }
+  } catch (e) {
+    if (e.status >= 400 && e.status < 500) { flushErr = e.message; toast('El Excel rechazó un envío: ' + e.message); }
+    else setTimeout(flush, 10000);
+  } finally { flushing = false; paintSync(); }
+}
+window.addEventListener('online', flush);
+setInterval(flush, 30000);
+const syncHTML = () => S.cola.length ? `<span class="dot p"></span>${S.cola.length} ${S.cola.length === 1 ? 'envío pendiente' : 'envíos pendientes'}${flushErr ? ' · revisar' : ''}` : `<span class="dot"></span>Sincronizado con Excel${REAL ? '' : ' (simulado)'}`;
+const paintSync = () => document.querySelectorAll('[data-sync]').forEach(el => el.innerHTML = syncHTML());
+
+/* ===== Piezas de interfaz ===== */
+let toastT, undoFn = null;
+function toast(m, undo) {
+  undoFn = undo || null; const el = $('#toast');
+  el.innerHTML = esc(m) + (undo ? '<button data-a="undo">Deshacer</button>' : '');
+  el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), undo ? 5000 : 2400);
+}
+const top = (t, s, right = '') => `<header class="top"><div class="brand"><span class="mk">A</span><div><b>${t}</b>${s ? `<small>${s}</small>` : ''}</div></div>${right}</header>`;
+const estadoPill = g => g.estado === 'abierta' ? '<span class="pill ok">Abierta</span>' : g.estado === 'cerrada' ? '<span class="pill">Cerrada</span>' : '<span class="pill wa">Borrador</span>';
+function control(c, a, compact) {
+  const v = a.notas[c.id], at = `data-id="${a.id}" data-c="${c.id}"`;
+  if (c.tipo === 'niv') return compact
+    ? `<div class="row">${[1,2,3,4].map(n => `<button class="nb ${v === n ? 'on' : ''}" data-a="set" ${at} data-v="${n}" title="${esc(c.niveles[n - 1])}" aria-label="Nivel ${n}: ${esc(c.niveles[n - 1])}">${n}</button>`).join('')}</div>`
+    : c.niveles.map((d, i) => `<button class="lv ${v === i + 1 ? 'on' : ''}" data-a="set" ${at} data-v="${i + 1}"><b>${i + 1}</b><span>${esc(d)}</span></button>`).join('');
+  if (c.tipo === 'sld') return `<div class="row" style="min-width:200px"><input type="range" min="${c.min}" max="${c.max}" step="${c.paso || 1}" value="${v ?? c.min}" data-i="set" ${at} aria-label="${esc(c.nombre)}"><b class="rv" style="min-width:40px;text-align:right">${v ?? '—'}</b></div>${compact ? '' : `<p class="note">De ${c.min} a ${c.max}. Mueve el control para calificar.</p>`}`;
+  if (c.tipo === 'num') return `<div class="row"><input type="number" inputmode="decimal" step="any" value="${v ?? ''}" placeholder="${esc(c.mejor)}" data-i="set" ${at} style="max-width:${compact ? '130px' : '100%'}" aria-label="${esc(c.nombre)}"><span class="note" style="margin:0">${esc(c.unidad)}</span></div>${compact ? '' : `<p class="note">Mejor marca: ${esc(c.mejor)} ${esc(c.unidad)} · Mínima: ${esc(c.peor)} ${esc(c.unidad)}</p>`}`;
+  if (c.tipo === 'sn') return `<div class="row">${[[1,'Sí'],[0,'No']].map(([n, l]) => `<button class="lv sn ${v === n ? 'on' : ''}" data-a="set" ${at} data-v="${n}" style="${compact ? 'width:70px' : ''}">${l}</button>`).join('')}</div>`;
+  return '';
+}
+
+/* ===== Vistas ===== */
+const V = {};
+V.inicio = () => `${top('Audiciones', 'Grupos representativos · Universidad de La Sabana')}
+<main class="wrap"><h1>Selección 2027-1</h1><p class="sub">Califica audiciones con criterios claros y envía los resultados a Excel.</p>
+<a class="card opt" href="#maestro"><span class="ic">${ICO.user}</span><span><h3>Soy maestro o entrenador</h3><span class="note">Califica a los aspirantes de tu grupo</span></span></a>
+<a class="card opt" href="#admin"><span class="ic">${ICO.gear}</span><span><h3>Soy admin de jefatura</h3><span class="note">Configura grupos, criterios, pesos y cupos</span></span></a>
+${REAL ? `<p class="note" style="margin-top:22px"><span class="sync" data-sync>${syncHTML()}</span></p>` : `<p class="note" style="margin-top:22px">Prototipo con datos de ejemplo. Lo que hagas se guarda solo en este navegador.</p>
+<button class="btn ghost sm" data-a="reset" style="padding-left:0">Restablecer datos de ejemplo</button>`}</main>`;
+
+function loadGL() {
+  ses.glLoading = true; ses.glErr = '';
+  api('grupos_lista').then(j => { ses.gl = (j.grupos || []).filter(x => (x.Id ?? x.id)).map(x => ({id:String(x.Id ?? x.id), nombre:x.Nombre ?? x.nombre, jef:x.Jefatura ?? x.jefatura})); })
+    .catch(e => { ses.glErr = 'No se pudo cargar la lista de grupos. Revisa tu conexión.'; })
+    .finally(() => { ses.glLoading = false; if ((location.hash.slice(1) || 'inicio') === 'maestro') render(); });
+}
+V.maestro = () => {
+  const head = `${top('Audiciones', 'Ingreso de maestros')}<main class="wrap"><a class="back" href="#inicio">← Inicio</a><h1>Entrar a mi grupo</h1>`;
+  let ab;
+  if (REAL) {
+    if (ses.glErr) return `${head}<div class="card"><p class="err">${esc(ses.glErr)}</p><button class="btn" data-a="relist">Reintentar</button></div></main>`;
+    if (!ses.gl) { if (!ses.glLoading) loadGL(); return `${head}<p class="sub">Cargando grupos…</p></main>`; }
+    ab = ses.gl;
+  } else ab = S.grupos.filter(g => g.estado !== 'borrador').map(g => ({id:g.id, nombre:g.nombre, jef:g.jef}));
+  if (!ab.length) return `${head}<p class="sub">Todavía no hay convocatorias abiertas. Pídele al admin de tu jefatura que abra la de tu grupo.</p>${REAL ? '<button class="btn" data-a="relist">Actualizar</button>' : ''}</main>`;
+  return `${head}<p class="sub">Elige tu grupo y escribe tu PIN de 4 dígitos.</p>
+<div class="card"><label class="f" for="lg">Grupo</label><select id="lg">${Object.entries(JEFATURAS).map(([k, n]) => ab.some(g => g.jef === k) ? `<optgroup label="${esc(n)}">${ab.filter(g => g.jef === k).map(g => `<option value="${esc(g.id)}">${esc(g.nombre)}</option>`).join('')}</optgroup>` : '').join('')}</select>
+<label class="f" for="lp">PIN</label><input id="lp" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" style="letter-spacing:.4em;font-size:20px">
+<div class="err" id="le"></div><button class="btn pri full" data-a="login" style="margin-top:16px">Entrar</button></div>
+${REAL ? '' : '<p class="note">PIN de prueba: Coro 1234 · Danza Urbana 2345 · Fútbol sala 3456</p>'}</main>`;
+};
+
+V.aspirantes = () => {
+  const g = grp(), all = aspOf(g), hechos = all.filter(a => done(g, a)), q = (ses.q || '').toLowerCase();
+  const pct = all.length ? Math.round(hechos.length / all.length * 100) : 0;
+  let body;
+  if (ses.modo === 'crit') {
+    const cs = scored(g); if (!crit(g, ses.crit) || crit(g, ses.crit).tipo === 'obs') ses.crit = cs[0].id;
+    const c = crit(g, ses.crit);
+    body = `<div class="chips" style="margin:14px 0">${cs.map(x => `<button class="chip ${x.id === c.id ? 'on' : ''}" data-a="pickc" data-c="${x.id}">${esc(x.nombre)}</button>`).join('')}</div>
+<div class="card">${c.tipo === 'niv' ? `<p class="note" style="margin:0 0 6px">${c.niveles.map((d, i) => `<b>${i + 1}</b> ${esc(d)}`).join(' · ')}</p>` : ''}
+${all.map(a => `<div class="crow"><div><div style="font-weight:600">${esc(a.nombre)}</div><span class="note">${esc(a.rol || 'Sin rol')} ·<span data-tot="${a.id}">${total(g, a)}</span> pts</span></div>${control(c, a, true)}</div>`).join('')}</div>`;
+  } else {
+    let list = all.filter(a => ses.filtro === 'todos' || (ses.filtro === 'pend') === !done(g, a));
+    if (q) list = list.filter(a => (a.nombre + ' ' + a.codigo).toLowerCase().includes(q));
+    body = `<div class="row" style="margin:14px 0 10px"><input id="q" placeholder="Buscar por nombre o código" value="${esc(ses.q)}" data-i="q" aria-label="Buscar aspirante"></div>
+<div class="chips" style="margin-bottom:10px">${[['pend', 'Pendientes', all.length - hechos.length], ['hech', 'Calificados', hechos.length], ['todos', 'Todos', all.length]].map(([k, l, n]) => `<button class="chip ${ses.filtro === k ? 'on' : ''}" data-a="filtro" data-v="${k}">${l} · ${n}</button>`).join('')}</div>
+<div class="card" style="padding:4px 14px">${list.length ? list.map(a => { const d = done(g, a), e = elimC(g, a).length; return `<button class="it" data-a="open" data-id="${a.id}"><span class="av">${esc(ini(a.nombre))}</span><span class="sp"><span class="nm">${esc(a.nombre)}</span><br><span class="note" style="margin:0">${esc(a.rol || 'Sin rol')} · ${esc(a.codigo)}</span></span>${d ?`<span style="text-align:right"><b>${total(g, a)}</b><br>${e ? '<span class="pill no">Bajo mínimo</span>' : '<span class="pill ok">Listo</span>'}</span>` : `<span class="pill">${faltan(g, a) < scored(g).length ? 'En curso' : 'Pendiente'}</span>`}</button>`; }).join('')
+      : `<p class="note" style="padding:18px 4px">${!all.length ? 'Aún no hay aspirantes. Registra al primero arriba.' : ses.filtro === 'pend' && !q ? 'No queda nadie pendiente. Revisa los resultados.' : 'Nadie coincide con la búsqueda.'}</p>`}</div>`;
+  }
+  return `${top(esc(g.nombre), esc(g.maestro), '<button class="btn sm" data-a="salir">Salir</button>')}<main class="wrap">
+${g.estado === 'cerrada' ? '<div class="banner">Convocatoria cerrada. Los resultados ya se enviaron a Excel.</div>' : ''}
+<div class="card"><div class="row"><b class="sp">${hechos.length} de ${all.length} calificados</b><span class="sync" data-sync>${syncHTML()}</span></div><div class="bar" style="margin-top:10px"><i style="width:${pct}%"></i></div>
+<div class="row" style="margin-top:14px"><span class="sp"></span><a class="btn sm pri" href="#resultados">Ver resultados</a></div></div>
+${g.estado === 'abierta' ? `<div class="card"><h3>Registrar aspirante</h3><p class="note" style="margin:2px 0 4px">Escribe nombre y código a medida que llegan.${g.roles.length > 1 ? ' El rol lo eliges al calificar.' : ''}</p>
+<div class="g2"><div><label class="f" for="an">Nombre completo</label><input id="an" autocomplete="off" data-i="addf" data-k="nombre" value="${esc(ses.addF.nombre)}" placeholder="Laura Gómez"></div>
+<div><label class="f" for="ac">Código o ID</label><input id="ac" inputmode="numeric" autocomplete="off" data-i="addf" data-k="codigo" value="${esc(ses.addF.codigo)}" placeholder="0000281373"></div></div>
+<div class="err" id="ae"></div><div class="row wrapr" style="margin-top:14px"><button class="btn pri" data-a="addgo">Registrar y calificar</button><button class="btn" data-a="addok">Solo registrar</button></div></div>` : ''}
+<div class="seg" role="tablist"><button class="${ses.modo === 'asp' ? 'on' : ''}" data-a="modo" data-v="asp">Por aspirante</button><button class="${ses.modo === 'crit' ? 'on' : ''}" data-a="modo" data-v="crit">Por criterio</button></div>
+<p class="note">${ses.modo === 'asp' ? 'Para audiciones individuales: abre a cada persona y pasa criterio por criterio.' : 'Para audiciones grupales: elige un criterio y califica a todos en una sola lista.'}</p>
+${body}</main>`;
+};
+
+V.calificar = () => {
+  const g = grp(), a = aspById(ses.cur); if (!a) { location.hash = 'aspirantes'; return ''; }
+  const all = aspOf(g), i = all.indexOf(a), t = total(g, a), el = elimC(g, a);
+  return `${top(esc(g.nombre), esc(g.maestro), `<span class="sync hide-s" style="color:#c3cfe6" data-sync>${syncHTML()}</span>`)}<main class="wrap dk">
+<div class="row"><a class="back" href="#aspirantes">← Aspirantes</a><span class="sp"></span><span class="note" style="margin:0">${i + 1} de ${all.length}</span></div>
+${locked(g) ? '<div class="banner">Convocatoria cerrada: solo lectura.</div>' : ''}
+<div class="card"><div class="row" style="gap:14px"><span class="av lg">${esc(ini(a.nombre))}</span><div class="sp"><h1 style="font-size:24px;margin:0">${esc(a.nombre)}</h1><span class="note" style="margin:0">Código ${esc(a.codigo)}</span></div></div>
+${g.roles.length > 1 ? `<label class="f">Rol</label><div class="chips">${g.roles.map(r => `<button class="chip ${a.rol === r.n ? 'on' : ''}" data-a="rolset" data-v="${esc(r.n)}">${esc(r.n)}</button>`).join('')}</div>` : ''}</div>
+${g.criterios.map(c => c.tipo === 'obs'
+  ? `<div class="card"><h3>${esc(c.nombre)}</h3><p class="note" style="margin:2px 0 10px">No suma puntaje. Queda en Excel.</p><textarea data-i="obs" data-id="${a.id}" placeholder="Buena presencia escénica, revisar respiración">${esc(a.obs)}</textarea></div>`
+  : `<div class="card"><div class="row"><h3 class="sp">${esc(c.nombre)}</h3>${c.elim ? '<span class="pill wa">Eliminatorio</span>' : ''}<span class="pill">${c.peso}%</span></div><p class="tag" style="margin:2px 0 4px">${esc(c.cat)}</p>${control(c, a, false)}</div>`).join('')}
+</main>
+<div class="dock"><div class="in"><div class="row"><div class="sp"><span class="note" style="margin:0">Puntaje</span><div class="row" style="gap:6px;align-items:baseline"><span class="big" data-tot="${a.id}">${t}</span><span class="note" style="margin:0">/ 100 · umbral ${g.umbral}</span></div></div>
+<button class="btn ghost" data-a="nav" data-v="-1" ${i === 0 ? 'style="visibility:hidden"' : ''}>Anterior</button><button class="btn pri" data-a="savenext">Guardar y seguir</button></div>
+<div class="bar" style="margin-top:10px"><i data-bar="${a.id}" style="width:${t}%"></i></div><div class="err" id="de" data-elim="${a.id}">${el.length ? 'No alcanza el mínimo en ' + el.map(c => esc(c.nombre)).join(', ') : ''}</div></div></div>`;
+};
+
+V.resultados = () => {
+  const g = grp(), R = ranking(g), pend = aspOf(g).filter(a => !done(g, a)), cl = g.estado === 'cerrada';
+  const cnt = {adm:0, esp:0, sem:0, no:0}; R.forEach(b => b.list.forEach(x => cnt[x.a.dec || x.sug]++));
+  return `${top(esc(g.nombre), esc(g.maestro))}<main class="wrap"><a class="back" href="#aspirantes">← Aspirantes</a>
+<h1>Resultados</h1><p class="sub">La app sugiere según puntaje, umbral (${g.umbral}) y cupos por rol. La decisión final es tuya.</p>
+${cl ? '<div class="banner">Convocatoria cerrada. Estas decisiones ya están en Excel.</div>' : ''}
+<div class="metrics">${Object.entries(DEC).map(([k, [l]]) => `<div class="metric"><b>${cnt[k]}</b><span>${l}</span></div>`).join('')}</div>
+${R.map(b => `<h2>${esc(b.r.n)} <span class="note" style="font-weight:500">· ${b.r.c} cupos · ${b.list.length} calificados</span></h2><div class="card" style="padding:4px 14px">
+${b.list.length ? b.list.map((x, i) => { const d = x.a.dec || x.sug; return `<div class="rk"><span class="pos">${i + 1}</span><div><div class="row"><b class="sp">${esc(x.a.nombre)}</b><b>${x.t}</b></div><div class="bar" style="margin:6px 0 8px"><i style="width:${x.t}%"></i></div>
+<div class="chips">${Object.entries(DEC).map(([k, [l, cls]]) => cl ? (k === d ? `<span class="pill ${cls}">${l}</span>` : '') : `<button class="chip ${k === d ? 'on' : ''}" data-a="dec" data-id="${x.a.id}" data-v="${k}">${l}${k === x.sug && !x.a.dec ? '' : ''}</button>`).join('')}${x.e ? ' <span class="pill no">Bajo mínimo</span>' : ''}${!cl && x.a.dec && x.a.dec !== x.sug ? ` <span class="note">Sugerido: ${DEC[x.sug][0]}</span>` : ''}</div></div><span></span></div>`; }).join('')
+  : '<p class="note" style="padding:14px 0">Aún no hay calificados en este rol.</p>'}</div>`).join('')}
+${pend.length ? `<div class="banner w">${pend.length} sin calificar: ${pend.map(a => esc(a.nombre)).join(', ')}. No entran en el ranking.</div>` : ''}
+${cl ? '' : ses.confirm
+  ? `<div class="card"><h3>¿Cerrar la convocatoria?</h3><p class="note">Se enviarán las decisiones a Excel y ya no podrás editar calificaciones.${pend.length ? ` Quedan ${pend.length} aspirantes sin calificar.` : ''}</p><div class="row" style="margin-top:14px"><button class="btn pri" data-a="cerrar">Sí, cerrar y enviar</button><button class="btn ghost" data-a="conf">Cancelar</button></div></div>`
+  : '<button class="btn pri full" data-a="conf" style="margin-top:12px">Cerrar convocatoria y enviar a Excel</button>'}
+</main>`;
+};
+
+V.admin = () => {
+  if (!ses.jef) return `${top('Audiciones', 'Ingreso de administradores')}<main class="wrap"><a class="back" href="#inicio">← Inicio</a><h1>Panel de jefatura</h1><p class="sub">Cada jefatura configura sus propios grupos y criterios.</p>
+<div class="card"><label class="f" for="jj">Jefatura</label><select id="jj">${Object.entries(JEFATURAS).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select>
+<label class="f" for="jc">Clave</label><input id="jc" type="password" autocomplete="off"><div class="err" id="je"></div><button class="btn pri full" data-a="alogin" style="margin-top:16px">Entrar</button></div>
+${REAL ? '<p class="note">La clave se valida en el flujo de Power Automate.</p>' : '<p class="note">Clave de prueba: cultura2027 · deportes2027.</p>'}</main>`;
+  const JN = JEFATURAS[ses.jef], hdr = top('Admin · ' + esc(JN), 'Configuración de audiciones', '<button class="btn sm" data-a="asalir">Salir</button>');
+  const g = grp(ses.adminG);
+  if (!g || g.jef !== ses.jef) {
+    const gs = S.grupos.filter(x => x.jef === ses.jef), rows = S.excel.filter(r => r.Jefatura === JN);
+    if (REAL) return `${hdr}<main class="wrap wide"><div class="row wrapr"><h1 class="sp">Grupos</h1><button class="btn sm" data-a="arecarga">Actualizar</button><button class="btn sm" data-a="gnew">+ Nuevo grupo</button></div><p class="sub">Toca un grupo para editar su maestro, cupos y criterios.</p>
+<div class="card" style="padding:4px 14px">${gs.length ? gs.map(x => { const s = sumP(x); return `<button class="it" data-a="gopen" data-id="${esc(x.id)}"><span class="av">${esc(ini(x.nombre))}</span><span class="sp"><span class="nm">${esc(x.nombre)}</span><br><span class="note" style="margin:0">${esc(x.maestro || 'Sin maestro')} · ${scored(x).length} criterios</span></span>${s !== 100 ? `<span class="pill wa">Pesos ${s}%</span>` : ''} ${estadoPill(x)}</button>`; }).join('') : '<p class="note" style="padding:14px 4px">Aún no hay grupos en esta jefatura. Crea el primero.</p>'}</div>
+<p class="note">Las calificaciones llegan a la tabla Calificaciones del Excel, una fila por aspirante y criterio. Ábrelo desde OneDrive o SharePoint para filtrar o armar tablas dinámicas.</p></main>`;
+    return `${hdr}<main class="wrap wide"><div class="row wrapr"><h1 class="sp">Grupos</h1><button class="btn sm" data-a="gnew">+ Nuevo grupo</button></div><p class="sub">Toca un grupo para editar su maestro, cupos y criterios.</p>
+<div class="card" style="padding:4px 14px">${gs.map(x => { const s = sumP(x), n = aspOf(x).length; return `<button class="it" data-a="gopen" data-id="${x.id}"><span class="av">${esc(ini(x.nombre))}</span><span class="sp"><span class="nm">${esc(x.nombre)}</span><br><span class="note" style="margin:0">${esc(x.maestro || 'Sin maestro')} · ${scored(x).length} criterios · ${n} aspirantes</span></span>${s !== 100 ? `<span class="pill wa">Pesos ${s}%</span>` : ''} ${estadoPill(x)}</button>`; }).join('')}</div>
+<h2>Así llega a Excel</h2><p class="note" style="margin:-4px 0 10px">Una fila por aspirante y criterio. Si el maestro corrige, la fila se actualiza en lugar de duplicarse. ${rows.length} filas recibidas.</p>
+<div class="card scroll" style="padding:6px 8px">${rows.length ? `<table><thead><tr><th>Fecha</th><th>Grupo</th><th>Aspirante</th><th>Rol</th><th>Criterio</th><th>Valor</th><th>Puntaje</th><th>Peso</th><th>Total</th></tr></thead><tbody>${rows.slice(-12).reverse().map(r => `<tr><td>${esc(r.Fecha)}</td><td>${esc(r.Grupo)}</td><td>${esc(r.Aspirante)}</td><td>${esc(r.Rol)}</td><td>${esc(r.Criterio)}</td><td>${esc(r.Valor)}</td><td class="n">${esc(r.Puntaje)}</td><td class="n">${esc(r.Peso)}</td><td class="n">${esc(r.Total)}</td></tr>`).join('')}</tbody></table>` : '<p class="note" style="padding:12px">Aún no hay filas. Califica a un aspirante y pulsa "Guardar y seguir".</p>'}</div>
+${rows.length ? '<button class="btn sm" data-a="copy">Copiar filas (para pegar en Excel)</button>' : ''}</main>`;
+  }
+  const s = sumP(g), hasNotas = !REAL && aspOf(g).some(a => Object.keys(a.notas).length), ed = g.estado === 'borrador';
+  return `${hdr}<main class="wrap wide dk"><button class="back" data-a="gback">← Grupos</button>
+<div class="dock" id="dirtybar" style="${ses.dirty ? '' : 'display:none'}"><div class="in row" style="max-width:900px"><span class="sp"><b>Cambios sin guardar</b><br><span class="note" style="margin:0">Se guardan en la tabla Grupos del Excel.</span></span><button class="btn pri" data-a="gsave">Guardar cambios</button></div></div>
+<div class="row wrapr"><h1 class="sp">${esc(g.nombre)}</h1>${estadoPill(g)}</div>
+<div class="card"><div class="row wrapr"><div class="sp"><b>${ed ? 'Borrador: los maestros aún no lo ven' : g.estado === 'abierta' ? 'Convocatoria abierta' : 'Convocatoria cerrada'}</b><p class="note" style="margin:2px 0 0">${ed ? 'Abre la convocatoria cuando los pesos sumen 100%.' : g.estado === 'abierta' ? (hasNotas ? 'Hay aspirantes calificados: los criterios quedan fijos para todos.' : 'Vuelve a borrador solo si nadie ha sido calificado todavía.') : 'Reábrela si el maestro necesita corregir algo.'}</p></div>
+${ed ? '<button class="btn pri" data-a="gabrir">Abrir convocatoria</button>' : g.estado === 'abierta' ? (hasNotas ? '' : '<button class="btn" data-a="gborr">Volver a borrador</button>') : '<button class="btn" data-a="greab">Reabrir</button>'}</div><div class="err" id="ge"></div></div>
+<h2>Datos del grupo</h2><div class="card"><div class="g2">
+<div><label class="f" for="gn">Nombre</label><input id="gn" data-i="gf" data-k="nombre" value="${esc(g.nombre)}"></div>
+<div><label class="f" for="gm">Maestro o entrenador</label><input id="gm" data-i="gf" data-k="maestro" value="${esc(g.maestro)}"></div>
+<div><label class="f" for="gp">PIN del maestro</label><input id="gp" inputmode="numeric" maxlength="4" data-i="gf" data-k="pin" value="${esc(g.pin)}"></div>
+<div><label class="f" for="gu">Umbral de admisión</label><input id="gu" type="number" min="0" max="100" data-i="gf" data-k="umbral" value="${esc(g.umbral)}"></div></div></div>
+<h2>Roles y cupos</h2><div class="card">${g.roles.map((r, i) => `<div class="row" style="margin-bottom:8px"><input value="${esc(r.n)}" data-i="rol" data-n="${i}" data-k="n" aria-label="Rol"><input type="number" min="0" value="${esc(r.c)}" data-i="rol" data-n="${i}" data-k="c" style="max-width:90px" aria-label="Cupos"><button class="btn ghost sm" data-a="roldel" data-n="${i}" ${g.roles.length < 2 ? 'disabled' : ''}>Quitar</button></div>`).join('')}
+<button class="btn sm" data-a="roladd">+ Rol</button><p class="note">Si el grupo no tiene roles, deja uno solo llamado General.</p></div>
+<div class="row wrapr" style="margin-top:26px"><h2 class="sp" style="margin:0">Criterios</h2><span class="pill ${s === 100 ? 'ok' : 'wa'}" id="pm">Pesos: ${s} de 100%</span></div>
+<div class="bar" style="margin:12px 0 14px"><i id="pb" style="width:${Math.min(s, 100)}%;${s > 100 ? 'background:var(--noc)' : ''}"></i></div>
+${!ed ? '<div class="banner">Los criterios están bloqueados mientras la convocatoria esté abierta o cerrada. Así todos los aspirantes se miden con la misma vara.</div>' : ''}
+${g.criterios.map(c => ed ? critEditor(c) : `<div class="ccard row"><div class="sp"><b>${esc(c.nombre)}</b><br><span class="note" style="margin:0">${TIPOS[c.tipo]} · ${esc(c.cat)}${c.elim ? ' · Eliminatorio' : ''}</span></div>${c.tipo !== 'obs' ? `<span class="pill">${c.peso}%</span>` : ''}</div>`).join('')}
+${ed ? '<button class="btn" data-a="cadd">+ Agregar criterio</button>' : ''}</main>`;
+};
+function critEditor(c) {
+  const at = `data-i="cf" data-c="${c.id}"`, inp = (k, l, t = 'number', extra = '') => `<div><label class="f">${l}</label><input type="${t}" ${at} data-k="${k}" value="${esc(c[k])}" ${extra}></div>`;
+  let cfg = '';
+  if (c.tipo === 'niv') cfg = `<label class="f">Qué significa cada nivel</label>${c.niveles.map((d, i) => `<div class="row" style="margin-bottom:6px"><b style="width:18px;color:var(--acc)">${i + 1}</b><input ${at} data-k="niveles" data-n="${i}" value="${esc(d)}" placeholder="Describe lo que se observa"></div>`).join('')}`;
+  if (c.tipo === 'sld') cfg = `<div class="g2">${inp('min', 'Mínimo')}${inp('max', 'Máximo')}${inp('paso', 'Paso')}</div>`;
+  if (c.tipo === 'num') cfg = `<div class="g2">${inp('unidad', 'Unidad', 'text')}${inp('mejor', 'Mejor marca (100%)', 'number', 'step="any"')}${inp('peor', 'Marca mínima (0%)', 'number', 'step="any"')}</div><p class="note">Si menos es mejor (un tiempo, por ejemplo), la mejor marca va por debajo de la mínima.</p>`;
+  if (c.tipo === 'sn') cfg = '<p class="note">Sí vale el 100% del peso; No vale 0.</p>';
+  if (c.tipo === 'obs') cfg = '<p class="note">Campo de texto libre. No suma puntaje.</p>';
+  return `<div class="ccard"><div class="row"><input ${at} data-k="nombre" value="${esc(c.nombre)}" placeholder="Nombre del criterio" style="font-weight:600"><button class="btn ghost sm" data-a="cdel" data-c="${c.id}">Eliminar</button></div>
+<label class="f">Tipo de respuesta</label><div class="seg">${Object.entries(TIPOS).map(([k, l]) => `<button class="${c.tipo === k ? 'on' : ''}" data-a="ctipo" data-c="${c.id}" data-v="${k}">${l}</button>`).join('')}</div>${cfg}
+${c.tipo !== 'obs' ? `<div class="row wrapr" style="margin-top:12px"><div style="width:120px"><label class="f">Peso (%)</label><input type="number" min="0" max="100" ${at} data-k="peso" value="${esc(c.peso)}"></div>
+<div style="width:160px"><label class="f">Categoría</label><select ${at} data-k="cat"><option ${c.cat === 'Técnico' ? 'selected' : ''}>Técnico</option><option ${c.cat === 'Actitudinal' ? 'selected' : ''}>Actitudinal</option></select></div>
+<label class="row" style="margin-top:30px;font-size:14px;color:var(--mute)"><input type="checkbox" ${at} data-k="elim" ${c.elim ? 'checked' : ''}>Eliminatorio si queda en el mínimo</label></div>` : ''}</div>`;
+}
+
+/* ===== Router ===== */
+const NEED = {aspirantes:'g', calificar:'g', resultados:'g'};
+function render() {
+  let v = location.hash.slice(1) || 'inicio';
+  if (!V[v]) v = 'inicio';
+  if (NEED[v] && !grp()) { location.hash = 'maestro'; return; }
+  $('#app').innerHTML = V[v]();
+  keepSes();
+}
+const go = v => { if (location.hash.slice(1) === v) render(); else location.hash = v; };
+window.addEventListener('hashchange', () => { ses.confirm = false; if (location.hash.slice(1) === 'maestro') ses.gl = null; render(); window.scrollTo(0, 0); });
+
+/* ===== Acciones (clic) ===== */
+const A = {
+  reset() { S = seed(); save(); ses = {modo:'asp', filtro:'pend', q:'', addF:{}}; toast('Datos de ejemplo restablecidos'); render(); },
+  relist() { ses.gl = null; ses.glErr = ''; render(); },
+  async login(t) { const id = $('#lg').value, p = $('#lp').value.trim(), e = $('#le');
+    if (!/^\d{4}$/.test(p)) return e.textContent = 'El PIN tiene 4 dígitos.';
+    if (REAL) {
+      busy(t, 'Entrando…');
+      try {
+        const j = await api('maestro_login', {grupo:id, pin:p}), g = fromRowGrupo(j.grupo);
+        S.grupos = S.grupos.filter(x => x.id !== g.id).concat(g);
+        const pend = new Set(S.cola.flatMap(it => (it.datos.aspirantes || []).map(a => a.Id)));
+        S.asp = S.asp.filter(a => a.g !== g.id || pend.has(a.id)).concat((j.aspirantes || []).filter(r => r.Id).map(fromRowAsp).filter(a => !pend.has(a.id)));
+        save();
+      } catch (err) { busy(t); return e.textContent = err.status === 401 ? 'El PIN no coincide con ese grupo.' : err.status === 409 ? err.message : 'No se pudo conectar. Revisa tu internet e intenta de nuevo.'; }
+    } else { const g = grp(id); if (!g || g.pin !== p) return e.textContent = 'El PIN no coincide con ese grupo.'; }
+    Object.assign(ses, {g:id, pin:p, filtro:'pend', modo:'asp', crit:null, addF:{}}); go('aspirantes'); },
+  salir() { ses.g = null; go('inicio'); },
+  modo(t) { ses.modo = t.dataset.v; render(); },
+  filtro(t) { ses.filtro = t.dataset.v; render(); },
+  pickc(t) { ses.crit = t.dataset.c; render(); },
+  addok(t, e, ir) { const g = grp(), f = ses.addF, er = $('#ae'), cod = (f.codigo || '').trim();
+    if (!f.nombre || f.nombre.trim().split(/\s+/).length < 2) return er.textContent = 'Escribe nombre y apellido.';
+    if (!/^\d{6,}$/.test(cod)) return er.textContent = 'El código debe tener solo números (mínimo 6).';
+    if (aspOf(g).some(a => a.codigo === cod)) return er.textContent = 'Ese código ya está registrado en este grupo.';
+    const a = {id:uid(), g:g.id, nombre:f.nombre.trim(), codigo:cod, rol:g.roles.length > 1 ? '' : g.roles[0].n, notas:{}, obs:'', dec:null, reg:now()};
+    S.asp.unshift(a); save(); ses.addF = {};
+    enqueue('guardar', {grupo:g.id, pin:ses.pin, aspirantes:[toRowAsp(g, a)], filas:[]});
+    if (ir) { ses.cur = a.id; go('calificar'); return; }
+    ses.filtro = 'pend'; toast(a.nombre.split(' ')[0] + ' registrado'); render(); const n = $('#an'); if (n) n.focus(); },
+  addgo(t, e) { A.addok(t, e, true); },
+  rolset(t) { const g = grp(), a = aspById(ses.cur); if (locked(g)) return; a.rol = t.dataset.v; save(); render(); },
+  open(t) { ses.cur = t.dataset.id; go('calificar'); },
+  set(t) { const g = grp(), a = aspById(t.dataset.id); if (locked(g)) return toast('La convocatoria está cerrada'); a.notas[t.dataset.c] = Number(t.dataset.v); save(); render(); },
+  nav(t) { const all = aspOf(grp()), i = all.findIndex(a => a.id === ses.cur), n = all[i + +t.dataset.v]; if (n) { ses.cur = n.id; render(); window.scrollTo(0, 0); } },
+  savenext() { const g = grp(), a = aspById(ses.cur), f = faltan(g, a);
+    if (locked(g)) return go('aspirantes');
+    if (needRol(g, a)) { $('#de').textContent = 'Elige el rol del aspirante.'; return; }
+    if (f) { $('#de').textContent = `Te ${f === 1 ? 'falta 1 criterio' : 'faltan ' + f + ' criterios'} por calificar.`; return; }
+    enqueue('guardar', {grupo:g.id, pin:ses.pin, aspirantes:[toRowAsp(g, a)], filas:rowsFor(g, a)}); const all = aspOf(g), i = all.indexOf(a);
+    const n = all.slice(i + 1).concat(all.slice(0, i)).find(x => !done(g, x));
+    if (n) { ses.cur = n.id; toast('Guardado. Sigue ' + n.nombre.split(' ')[0]); render(); window.scrollTo(0, 0); } else { toast('Guardado. Ya calificaste a todos'); go('resultados'); } },
+  dec(t) { const a = aspById(t.dataset.id); a.dec = t.dataset.v; save(); render(); },
+  conf() { ses.confirm = !ses.confirm; render(); },
+  cerrar() { const g = grp(), asps = [], filas = []; ses.confirm = false;
+    ranking(g).forEach(b => b.list.forEach(x => { x.a.dec = x.a.dec || x.sug; asps.push(toRowAsp(g, x.a));
+      filas.push({...rowsFor(g, x.a)[0], Key:x.a.id + '|dec', Criterio:'Decisión final', Valor:DEC[x.a.dec][0], Puntaje:'', Peso:''}); }));
+    g.estado = 'cerrada'; save(); enqueue('guardar', {grupo:g.id, pin:ses.pin, cerrar:true, aspirantes:asps, filas}); toast('Convocatoria cerrada. Enviando resultados a Excel'); render(); },
+  async alogin(t) { const k = $('#jj').value, c = $('#jc').value, e = $('#je');
+    if (REAL) {
+      busy(t, 'Entrando…');
+      try { const j = await api('admin_login', {jefatura:k, clave:c}); S.grupos = S.grupos.filter(g => g.jef !== k).concat((j.grupos || []).filter(r => r.Id).map(fromRowGrupo)); save(); }
+      catch (err) { busy(t); return e.textContent = err.status === 401 ? 'La clave no es correcta.' : 'No se pudo conectar. Intenta de nuevo.'; }
+    } else if (CLAVES_PRUEBA[k] !== c) return e.textContent = 'La clave no es correcta.';
+    Object.assign(ses, {jef:k, clave:c, adminG:null, dirty:false}); render(); },
+  async arecarga(t) { busy(t, 'Actualizando…'); try { const j = await api('admin_login', {jefatura:ses.jef, clave:ses.clave}); S.grupos = S.grupos.filter(g => g.jef !== ses.jef).concat((j.grupos || []).filter(r => r.Id).map(fromRowGrupo)); save(); toast('Grupos actualizados'); } catch (e) { toast('No se pudo actualizar'); } render(); },
+  asalir() { Object.assign(ses, {jef:null, clave:null, adminG:null, dirty:false}); go('inicio'); },
+  gopen(t) { ses.adminG = t.dataset.id; ses.dirty = false; render(); window.scrollTo(0, 0); },
+  async gback(t) { if (ses.dirty && !(await guardarGrupo(grp(ses.adminG), t))) return; ses.adminG = null; ses.dirty = false; render(); },
+  gsave(t) { guardarGrupo(grp(ses.adminG), t); },
+  gnew() { const g = {id:uid(), jef:ses.jef, nombre:'Nuevo grupo', maestro:'', pin:'', estado:'borrador', umbral:60, roles:[{n:'General', c:10}], criterios:[]}; S.grupos.push(g); save(); ses.adminG = g.id; ses.dirty = true; render(); },
+  gabrir(t) { const g = grp(ses.adminG), e = $('#ge'), cs = scored(g);
+    if (!g.maestro.trim()) return e.textContent = 'Falta el nombre del maestro.';
+    if (!/^\d{4}$/.test(g.pin)) return e.textContent = 'El PIN debe tener 4 dígitos.';
+    if (!cs.length) return e.textContent = 'Agrega al menos un criterio con puntaje.';
+    if (sumP(g) !== 100) return e.textContent = `Los pesos suman ${sumP(g)}%. Deben sumar 100%.`;
+    const bad = cs.find(c => !c.nombre.trim() || (c.tipo === 'niv' && c.niveles.some(d => !d.trim())) || (c.tipo === 'sld' && !(c.max > c.min)) || (c.tipo === 'num' && c.mejor === c.peor));
+    if (bad) return e.textContent = `Revisa el criterio "${bad.nombre || 'sin nombre'}": le falta configuración.`;
+    cambiarEstado(g, 'abierta', t, 'Convocatoria abierta. El maestro ya puede calificar'); },
+  gborr(t) { cambiarEstado(grp(ses.adminG), 'borrador', t, 'El grupo volvió a borrador'); },
+  greab(t) { cambiarEstado(grp(ses.adminG), 'abierta', t, 'Convocatoria reabierta'); },
+  roladd() { grp(ses.adminG).roles.push({n:'', c:1}); dirty(); render(); },
+  roldel(t) { const g = grp(ses.adminG); g.roles.splice(+t.dataset.n, 1); dirty(); render(); },
+  cadd() { const g = grp(ses.adminG); g.criterios.push({id:uid(), nombre:'', cat:'Técnico', tipo:'niv', peso:Math.max(0, 100 - sumP(g)), elim:false, niveles:['', '', '', '']}); dirty(); render(); },
+  cdel(t) { const g = grp(ses.adminG), i = g.criterios.findIndex(c => c.id === t.dataset.c), [c] = g.criterios.splice(i, 1); dirty(); render();
+    toast('Criterio eliminado', () => { g.criterios.splice(i, 0, c); dirty(); render(); }); },
+  ctipo(t) { const c = crit(grp(ses.adminG), t.dataset.c), v = t.dataset.v; c.tipo = v;
+    if (v === 'niv' && !c.niveles) c.niveles = ['', '', '', ''];
+    if (v === 'sld' && c.max === undefined) Object.assign(c, {min:0, max:10, paso:1});
+    if (v === 'num' && c.mejor === undefined) Object.assign(c, {unidad:'s', mejor:3, peor:5});
+    if (v === 'obs') { c.peso = 0; c.elim = false; }
+    dirty(); render(); },
+  undo() { if (undoFn) { undoFn(); undoFn = null; $('#toast').classList.remove('on'); } },
+  copy() { const J = JEFATURAS[ses.jef], cols = ['Fecha','Jefatura','Grupo','Maestro','Aspirante','Codigo','Rol','Criterio','Valor','Puntaje','Peso','Total'];
+    const tsv = [cols.join('\t')].concat(S.excel.filter(r => r.Jefatura === J).map(r => cols.map(k => String(r[k] ?? '').replace(/\s+/g, ' ')).join('\t'))).join('\n');
+    navigator.clipboard.writeText(tsv).then(() => toast('Filas copiadas'), () => toast('No se pudo copiar en este navegador')); }
+};
+
+/* ===== Guardado de grupos (admin) ===== */
+function dirty() { save(); if (!ses.dirty) { ses.dirty = true; const b = $('#dirtybar'); if (b) b.style.display = ''; } }
+async function guardarGrupo(g, btn, msg) {
+  busy(btn, 'Guardando…');
+  try {
+    if (REAL) await api('grupo_guardar', {jefatura:ses.jef, clave:ses.clave, grupo:toRowGrupo(g)});
+    else await new Promise(r => setTimeout(r, 400));
+    ses.dirty = false; save(); toast(msg || 'Cambios guardados en Excel'); render(); return true;
+  } catch (e) { busy(btn); toast('No se pudo guardar: ' + (e.status ? e.message : 'sin conexión')); return false; }
+}
+async function cambiarEstado(g, estado, btn, msg) { const antes = g.estado; g.estado = estado; if (!(await guardarGrupo(g, btn, msg))) { g.estado = antes; render(); } }
+
+/* ===== Acciones (escritura) ===== */
+function updTot(g, a) {
+  const t = total(g, a), el = elimC(g, a);
+  document.querySelectorAll(`[data-tot="${a.id}"]`).forEach(x => x.textContent = t);
+  document.querySelectorAll(`[data-bar="${a.id}"]`).forEach(x => x.style.width = t + '%');
+  document.querySelectorAll(`[data-elim="${a.id}"]`).forEach(x => x.textContent = el.length ? 'No alcanza el mínimo en ' + el.map(c => c.nombre).join(', ') : '');
+}
+const NUMK = ['min','max','paso','mejor','peor','peso','umbral','c'];
+const I = {
+  q(t) { ses.q = t.value; const p = t.selectionStart; render(); const n = $('#q'); if (n) { n.focus(); n.setSelectionRange(p, p); } },
+  set(t) { const g = grp(), a = aspById(t.dataset.id); if (locked(g)) return;
+    if (t.value === '') delete a.notas[t.dataset.c]; else { const v = Number(t.value); if (isNaN(v)) return; a.notas[t.dataset.c] = v; }
+    const rv = t.parentElement.querySelector('.rv'); if (rv) rv.textContent = a.notas[t.dataset.c] ?? '—';
+    save(); updTot(g, a); },
+  obs(t) { const a = aspById(t.dataset.id); if (locked(grp())) return; a.obs = t.value; save(); },
+  addf(t) { ses.addF[t.dataset.k] = t.value; },
+  gf(t) { const g = grp(ses.adminG), k = t.dataset.k; g[k] = NUMK.includes(k) ? Number(t.value) : t.value; dirty(); },
+  rol(t) { const r = grp(ses.adminG).roles[+t.dataset.n], k = t.dataset.k; r[k] = k === 'c' ? Number(t.value) : t.value; dirty(); },
+  cf(t) { const g = grp(ses.adminG), c = crit(g, t.dataset.c), k = t.dataset.k;
+    if (k === 'niveles') c.niveles[+t.dataset.n] = t.value;
+    else if (k === 'elim') c.elim = t.checked;
+    else c[k] = NUMK.includes(k) ? (t.value === '' ? '' : Number(t.value)) : t.value;
+    dirty();
+    if (k === 'peso') { const s = sumP(g), pm = $('#pm'), pb = $('#pb'); pm.textContent = `Pesos: ${s} de 100%`; pm.className = 'pill ' + (s === 100 ? 'ok' : 'wa'); pb.style.width = Math.min(s, 100) + '%'; pb.style.background = s > 100 ? 'var(--noc)' : ''; } }
+};
+
+document.addEventListener('click', e => { const t = e.target.closest('[data-a]'); if (t && A[t.dataset.a]) { e.preventDefault(); A[t.dataset.a](t, e); } });
+document.addEventListener('input', e => { const t = e.target, k = t.dataset && t.dataset.i; if (k && I[k]) I[k](t, e); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'lp') A.login($('[data-a=login]')); if (e.key === 'Enter' && e.target.id === 'jc') A.alogin($('[data-a=alogin]')); if (e.key === 'Enter' && (e.target.id === 'an' || e.target.id === 'ac')) A.addok(); });
+render(); flush();
+}
+</script>
+</body>
+</html>
